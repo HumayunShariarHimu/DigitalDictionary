@@ -143,18 +143,58 @@ button:hover {
 
 <script>
 
-/* ===== BASIC VERB ENGINE ===== */
+/* ===== IRREGULAR VERB DATABASE ===== */
+const irregular = {
+  go: { past: "went", pp: "gone" },
+  eat: { past: "ate", pp: "eaten" },
+  run: { past: "ran", pp: "run" },
+  write: { past: "wrote", pp: "written" },
+  come: { past: "came", pp: "come" },
+  take: { past: "took", pp: "taken" },
+  see: { past: "saw", pp: "seen" },
+  give: { past: "gave", pp: "given" },
+  make: { past: "made", pp: "made" },
+  know: { past: "knew", pp: "known" }
+};
+
+/* ===== SMART VERB ENGINE ===== */
 function generateForms(word) {
+
   let base = word;
+  let past, pp, ing;
 
-  let past = word + "ed";
-  let pp = word + "ed";
-  let ing = word + "ing";
+  // 🔥 irregular check
+  if (irregular[word]) {
+    past = irregular[word].past;
+    pp = irregular[word].pp;
+  } else {
 
-  // simple rule fix
-  if(word.endsWith("e")){
-    ing = word.slice(0,-1) + "ing";
+    // ===== REGULAR RULES =====
+
+    // ends with 'e'
+    if (word.endsWith("e")) {
+      past = word + "d";
+      pp = word + "d";
+      ing = word.slice(0, -1) + "ing";
+    }
+
+    // consonant + y → ied
+    else if (word.endsWith("y") && !"aeiou".includes(word[word.length - 2])) {
+      past = word.slice(0, -1) + "ied";
+      pp = past;
+      ing = word + "ing";
+    }
+
+    // default
+    else {
+      past = word + "ed";
+      pp = word + "ed";
+      ing = word + "ing";
+    }
   }
+
+  // ing fallback
+  if (!ing) ing = word + "ing";
 
   return { base, past, pp, ing };
 }
@@ -164,7 +204,7 @@ function generate() {
   const word = document.getElementById("word").value.trim().toLowerCase();
   const output = document.getElementById("output");
 
-  if(!word){
+  if (!word) {
     alert("Enter a word first!");
     return;
   }
@@ -182,16 +222,16 @@ function generate() {
   `;
 }
 
-/* ===== GOOGLE AI SEARCH ===== */
+/* ===== GOOGLE SEARCH ===== */
 function searchGoogle() {
   const word = document.getElementById("word").value;
 
-  if(!word){
+  if (!word) {
     alert("Enter a word!");
     return;
   }
 
-  const query = word + " meaning in bengali grammar explanation";
+  const query = word + " meaning in bengali verb forms explanation";
 
   window.open("https://www.google.com/search?q=" + encodeURIComponent(query), "_blank");
 }
