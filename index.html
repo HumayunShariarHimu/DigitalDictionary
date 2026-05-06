@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magic AI Dictionary</title>
+
+<style>
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #0f2027, #050505);
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+  width: 90%;
+  max-width: 380px;
+  padding: 25px;
+  border-radius: 20px;
+  backdrop-filter: blur(25px);
+  background: rgba(0,255,225,0.05);
+  border: 1px solid rgba(0,255,225,0.25);
+  box-shadow: 
+    0 0 25px rgba(0,255,225,0.2),
+    inset 0 0 15px rgba(0,255,225,0.1);
+  text-align: center;
+  animation: glow 3s infinite alternate;
+}
+
+/* ===== GLOW ANIMATION ===== */
+@keyframes glow {
+  from { box-shadow: 0 0 15px #00ffe1; }
+  to { box-shadow: 0 0 35px #00ffe1; }
+}
+
+/* ===== TITLE ===== */
+h1 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #00ffe1;
+}
+
+/* ===== INPUT ===== */
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+/* ===== BUTTONS ===== */
+button {
+  width: 48%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #00ffe1;
+  color: #000;
+  margin: 5px 1%;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #00cfc0;
+}
+
+/* ===== RESULT ===== */
+.result {
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 15px;
+  background: rgba(0,255,225,0.05);
+  border: 1px solid rgba(0,255,225,0.2);
+}
+
+/* ===== TEXT ===== */
+.result p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  margin-top: 15px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:400px){
+  .container {
+    padding: 20px;
+  }
+  h1 {
+    font-size: 18px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1> Magic AI Dictionary</h1>
+
+  <input type="text" id="word" placeholder="Enter any word...">
+
+  <div>
+    <button onclick="generate()">Generate</button>
+    <button onclick="searchGoogle()">Google AI</button>
+  </div>
+
+  <div id="output" class="result" style="display:none;"></div>
+
+  <div class="footer">
+     Humayun Shariar Himu
+  </div>
+
+</div>
+
+<script>
+
+/* ===== BASIC VERB ENGINE ===== */
+function generateForms(word) {
+  let base = word;
+
+  let past = word + "ed";
+  let pp = word + "ed";
+  let ing = word + "ing";
+
+  // simple rule fix
+  if(word.endsWith("e")){
+    ing = word.slice(0,-1) + "ing";
+  }
+
+  return { base, past, pp, ing };
+}
+
+/* ===== GENERATE RESULT ===== */
+function generate() {
+  const word = document.getElementById("word").value.trim().toLowerCase();
+  const output = document.getElementById("output");
+
+  if(!word){
+    alert("Enter a word first!");
+    return;
+  }
+
+  const f = generateForms(word);
+
+  output.style.display = "block";
+
+  output.innerHTML = `
+    <h3 style="color:#00ffe1">${word}</h3>
+    <p>Base: ${f.base}</p>
+    <p>Past: ${f.past}</p>
+    <p>Past Participle: ${f.pp}</p>
+    <p>Present Participle: ${f.ing}</p>
+  `;
+}
+
+/* ===== GOOGLE AI SEARCH ===== */
+function searchGoogle() {
+  const word = document.getElementById("word").value;
+
+  if(!word){
+    alert("Enter a word!");
+    return;
+  }
+
+  const query = word + " meaning in bengali grammar explanation";
+
+  window.open("https://www.google.com/search?q=" + encodeURIComponent(query), "_blank");
+}
+
+</script>
+
+</body>
+</html>
